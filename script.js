@@ -3,6 +3,8 @@ const searchBtn = document.getElementById("searchBtn");
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const tabBtns = document.querySelectorAll(".tab-btn");
+const hinglishToggle = document.getElementById("hinglishToggle");
+const hinglishLabel = document.getElementById("hinglishLabel");
 
 let currentMode = "dictionary";
 let currentAudio = null;
@@ -10,6 +12,7 @@ let currentWord = "";
 let cache = {};
 let abortController = null;
 let debounceTimer = null;
+let hinglishMode = false;
 
 // Load cache from localStorage
 if (localStorage.getItem("knowledgeHubCache")) {
@@ -18,6 +21,19 @@ if (localStorage.getItem("knowledgeHubCache")) {
 
 // Preload voices for faster TTS
 speechSynthesis.getVoices();
+
+// Hinglish Toggle
+hinglishToggle.addEventListener("change", () => {
+  hinglishMode = hinglishToggle.checked;
+  hinglishLabel.textContent = `Hinglish Mode: ${hinglishMode ? "ON" : "OFF"}`;
+  console.log("Hinglish mode:", hinglishMode);
+
+  // Re-display current result with new language mode
+  if (currentWord && currentMode === "dictionary") {
+    console.log("Re-displaying with Hinglish mode");
+    search();
+  }
+});
 
 // Tab switching
 tabBtns.forEach((btn) => {
@@ -277,6 +293,23 @@ function displayDictionary(data) {
   currentWord = wordData.word;
   currentAudio = audio ? audio.audio : null;
 
+  console.log("Hinglish mode in displayDictionary:", hinglishMode);
+  console.log("Original definition:", meaning.definition);
+
+  // Get Hinglish translation if mode is on
+  let displayDefinition = meaning.definition;
+  let displayExample = meaning.example || "No example available.";
+  let meaningLabel = "Meaning";
+  let exampleLabel = "Example";
+
+  if (hinglishMode) {
+    displayDefinition = translateToHinglish(meaning.definition);
+    displayExample = translateToHinglish(meaning.example || "No example available.");
+    meaningLabel = "Arth (Meaning)";
+    exampleLabel = "Udaharan (Example)";
+    console.log("Translated definition:", displayDefinition);
+  }
+
   // Use document fragment for faster DOM manipulation
   const fragment = document.createDocumentFragment();
 
@@ -289,19 +322,19 @@ function displayDictionary(data) {
   fragment.appendChild(p1);
 
   const h3_1 = document.createElement("h3");
-  h3_1.textContent = "Meaning";
+  h3_1.textContent = meaningLabel;
   fragment.appendChild(h3_1);
 
   const p2 = document.createElement("p");
-  p2.textContent = meaning.definition;
+  p2.textContent = displayDefinition;
   fragment.appendChild(p2);
 
   const h3_2 = document.createElement("h3");
-  h3_2.textContent = "Example";
+  h3_2.textContent = exampleLabel;
   fragment.appendChild(h3_2);
 
   const p3 = document.createElement("p");
-  p3.textContent = meaning.example || "No example available.";
+  p3.textContent = displayExample;
   fragment.appendChild(p3);
 
   const btn = document.createElement("button");
@@ -310,8 +343,257 @@ function displayDictionary(data) {
   btn.addEventListener("click", playAudio);
   fragment.appendChild(btn);
 
+  // Add Hinglish translation button
+  const hinglishBtn = document.createElement("button");
+  hinglishBtn.id = "hinglishBtn";
+  hinglishBtn.textContent = "🔄 Translate to Hinglish";
+  hinglishBtn.style.marginTop = "10px";
+  hinglishBtn.addEventListener("click", () => {
+    const currentDefinition = meaning.definition;
+    const currentExample = meaning.example || "No example available.";
+
+    const h3_1 = fragment.querySelector("h3:nth-of-type(1)");
+    const p2 = fragment.querySelector("p:nth-of-type(2)");
+    const h3_2 = fragment.querySelector("h3:nth-of-type(2)");
+    const p3 = fragment.querySelector("p:nth-of-type(3)");
+
+    if (h3_1 && p2 && h3_2 && p3) {
+      h3_1.textContent = "Arth (Meaning)";
+      p2.textContent = translateToHinglish(currentDefinition);
+      h3_2.textContent = "Udaharan (Example)";
+      p3.textContent = translateToHinglish(currentExample);
+      hinglishBtn.textContent = "✅ Translated";
+    }
+  });
+  fragment.appendChild(hinglishBtn);
+
   result.innerHTML = "";
   result.appendChild(fragment);
+}
+
+function translateToHinglish(text) {
+
+  const translations = {
+    "a": "ek",
+    "an": "ek",
+    "the": "wo",
+    "is": "hai",
+    "are": "hain",
+    "was": "tha",
+    "were": "the",
+    "will": "hoga",
+    "would": "hota",
+    "can": "sakta",
+    "could": "sakti",
+    "should": "chahiye",
+    "must": "zaroor",
+    "have": "hai",
+    "has": "hai",
+    "had": "tha",
+    "do": "karo",
+    "does": "karta",
+    "did": "kiya",
+    "not": "nahi",
+    "no": "nahi",
+    "yes": "haan",
+    "and": "aur",
+    "or": "ya",
+    "but": "lekin",
+    "because": "kyunki",
+    "if": "agar",
+    "when": "jab",
+    "where": "kahan",
+    "what": "kya",
+    "who": "kaun",
+    "which": "kaunsa",
+    "how": "kaise",
+    "why": "kyun",
+    "this": "ye",
+    "that": "wo",
+    "these": "ye",
+    "those": "wo",
+    "my": "mera",
+    "your": "tumhara",
+    "his": "uska",
+    "her": "uski",
+    "its": "iska",
+    "our": "hamara",
+    "their": "unke",
+    "i": "main",
+    "you": "tum",
+    "he": "wo",
+    "she": "wo",
+    "it": "ye",
+    "we": "hum",
+    "they": "wo",
+    "me": "mujhe",
+    "him": "use",
+    "her": "use",
+    "us": "humein",
+    "them": "unhein",
+    "be": "ho",
+    "been": "hua",
+    "being": "hota",
+    "am": "hun",
+    "go": "jao",
+    "come": "aao",
+    "get": "lo",
+    "make": "banao",
+    "take": "lo",
+    "see": "dekh",
+    "know": "jaano",
+    "think": "socho",
+    "want": "chaho",
+    "give": "do",
+    "use": "use",
+    "find": "dhundo",
+    "tell": "batao",
+    "ask": "poocho",
+    "work": "kaam",
+    "seem": "lagta",
+    "feel": "mehsoos",
+    "try": "koshish",
+    "leave": "chodo",
+    "call": "bula",
+    "good": "achha",
+    "bad": "bura",
+    "big": "bada",
+    "small": "chhota",
+    "old": "purana",
+    "new": "naya",
+    "first": "pehla",
+    "last": "akhiri",
+    "long": "lamba",
+    "short": "chhota",
+    "right": "sahi",
+    "wrong": "galat",
+    "true": "sach",
+    "false": "jhooth",
+    "high": "uchha",
+    "low": "neecha",
+    "early": "jaldi",
+    "late": "der",
+    "some": "kuch",
+    "many": "kaafi",
+    "few": "kuch",
+    "other": "aur",
+    "more": "zyada",
+    "most": "sabse",
+    "such": "aisa",
+    "only": "sirf",
+    "own": "apna",
+    "same": "wahi",
+    "so": "toh",
+    "than": "se",
+    "too": "bahut",
+    "very": "bahut",
+    "just": "bas",
+    "now": "ab",
+    "then": "phir",
+    "also": "bhi",
+    "about": "ke baare mein",
+    "into": "mein",
+    "through": "ke through",
+    "during": "ke dauran",
+    "before": "se pehle",
+    "after": "ke baad",
+    "above": "upar",
+    "below": "neche",
+    "from": "se",
+    "to": "tak",
+    "in": "mein",
+    "on": "par",
+    "at": "par",
+    "by": "dwara",
+    "for": "ke liye",
+    "with": "ke saath",
+    "without": "bina",
+    "of": "ka",
+    "as": "ke roop mein",
+    "like": "jaise",
+    "than": "se",
+    "up": "upar",
+    "down": "neche",
+    "out": "bahar",
+    "over": "ke upar",
+    "under": "ke neche",
+    "again": "phir se",
+    "further": "aur",
+    "once": "ek baar",
+    "here": "yahan",
+    "there": "wahan",
+    "when": "jab",
+    "where": "kahan",
+    "why": "kyun",
+    "how": "kaise",
+    "all": "sab",
+    "any": "koi bhi",
+    "both": "dono",
+    "each": "har",
+    "few": "kuch",
+    "more": "zyada",
+    "most": "sabse",
+    "other": "aur",
+    "some": "kuch",
+    "such": "aisa",
+    "no": "nahi",
+    "nor": "na",
+    "not": "nahi",
+    "only": "sirf",
+    "own": "apna",
+    "same": "wahi",
+    "so": "toh",
+    "than": "se",
+    "too": "bahut",
+    "very": "bahut",
+    "act": "kaam",
+    "add": "jod",
+    "change": "badal",
+    "create": "banayein",
+    "describe": "describe",
+    "develop": "develop",
+    "follow": "follow",
+    "happen": "hota",
+    "include": "include",
+    "keep": "rakho",
+    "learn": "seekho",
+    "let": "chhodo",
+    "live": "jiyo",
+    "need": "zaroorat",
+    "play": "khelo",
+    "point": "point",
+    "read": "padho",
+    "relate": "relate",
+    "run": "bhago",
+    "show": "dikhao",
+    "start": "shuru",
+    "stop": "ruk",
+    "study": "padho",
+    "understand": "samjho",
+    "use": "use",
+    "watch": "dekh",
+    "work": "kaam",
+    "write": "likho",
+    "example": "udaharan",
+    "no example available": "koi udaharan nahi",
+    "not available": "uplabdh nahi",
+  };
+
+  // Split text into words and translate
+  const words = text.toLowerCase().split(/\s+/);
+  const translatedWords = words.map((word) => {
+    // Remove punctuation
+    const cleanWord = word.replace(/[.,!?;:'"()]/g, "");
+    const punctuation = word.replace(cleanWord, "");
+
+    // Translate if available
+    if (translations[cleanWord]) {
+      return translations[cleanWord] + punctuation;
+    }
+    return word;
+  });
+
+  return translatedWords.join(" ");
 }
 
 // Display Wikipedia Result (Optimized rendering)
