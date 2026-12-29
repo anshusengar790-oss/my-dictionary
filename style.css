@@ -1,0 +1,312 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Enable GPU acceleration for smoother animations */
+body, .hero, .result, .tabs {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f2;
+  color: #252525;
+}
+
+.header {
+  background-color: #f2f3d9;
+  text-align: center;
+  padding: 35px 15px;
+  margin: 12px;
+  border-radius: 12px;
+}
+
+.header h1 {
+  color: darkgreen;
+  font-size: 38px;
+  text-decoration: underline;
+  letter-spacing: 3px;
+}
+
+.header p {
+  color: #777;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+
+.navbar {
+  background-color: #faebd7;
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  padding: 20px;
+  margin: 12px;
+  border-radius: 10px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: green;
+  transition: 0.3s;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background-color: bisque;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px blue;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #e9f2df, #f7f5df);
+  margin: 12px;
+  border-radius: 12px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 12px 24px;
+  background-color: #e8e8e8;
+  color: #333;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background-color: #d4d4d4;
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background-color: #228b22;
+  color: white;
+  border-color: #228b22;
+  box-shadow: 0 4px 12px rgba(34, 139, 34, 0.3);
+}
+
+.hero h2 {
+  font-size: 32px;
+  color: darkgreen;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: green;
+}
+
+.search-box button {
+  padding: 15px 30px;
+  background-color: #228b22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background-color: #145c14;
+}
+
+.result-section {
+  background-color: white;
+  margin: 25px 12px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.result-section h2 {
+  color: darkgreen;
+  margin-bottom: 20px;
+}
+
+.result {
+  background-color: #f4f8f1;
+  padding: 25px;
+  border-radius: 10px;
+  line-height: 1.8;
+  border-left: 4px solid green;
+  transition: opacity 0.2s ease;
+}
+
+.result h3 {
+  color: darkgreen;
+}
+
+.result button {
+  background-color: #228b22;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.result button:hover {
+  background-color: #145c14;
+}
+
+.news-item {
+  background-color: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #228b22;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.news-item h4 {
+  color: #228b22;
+  margin-bottom: 8px;
+}
+
+.news-item .news-source {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.news-item a {
+  color: #228b22;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.news-item a:hover {
+  text-decoration: underline;
+}
+
+.wikipedia-content {
+  line-height: 1.8;
+}
+
+.wikipedia-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 15px 0;
+  object-fit: cover;
+  background-color: #f0f0f0;
+}
+
+.wikipedia-content ul {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.wikipedia-content li {
+  margin-bottom: 8px;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+.error {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #c62828;
+}
+
+.about {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 12px;
+  background-color: #f2f3d9;
+  border-radius: 12px;
+}
+
+.about h2 {
+  color: darkgreen;
+  margin-bottom: 15px;
+}
+
+footer {
+  background-color: #123d25;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  margin-top: 30px;
+  line-height: 2;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+}
